@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trajectory-evals"
+version = "0.1.0"
+description = "Test LLM agents: right tools, right arguments, right order - with pass@k and pass^k."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sri Ruthuhasa Komma" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["llm", "agents", "evals", "tool-calling", "testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["trajectory_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "trajectory_evals"]
+addopts = "--doctest-modules"

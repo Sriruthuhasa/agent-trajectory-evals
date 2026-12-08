@@ -1,0 +1,2 @@
+{"id": "weather", "input": "Weather in Paris?", "expected": [{"name": "get_weather", "args": {"city": "Paris", "unit": {"$oneof": ["C", "F"]}}}], "forbidden": ["book_flight"], "max_calls": 2, "answer": {"$contains": "paris"}, "tags": ["read-only"]}
+{"id": "book", "input": "Book DFW->SFO on Dec 24", "expected": [{"name": "search_flights", "args": {"origin": "DFW", "dest": "SFO", "date": {"$regex": "^2026-12-24"}}}, {"name": "book_flight", "args": {"flight_id": {"$any": true}}}], "mode": "in_order", "no_duplicates": true, "answer": {"$regex": "(?i)booked"}, "tags": ["write"]}
